@@ -1,0 +1,3 @@
+[submodule "deps/pyEIT"]
+	path = deps/pyEIT
+	url = https://github.com/eitcom/pyEIT.git
