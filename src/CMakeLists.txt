@@ -1,4 +1,5 @@
-add_executable(EIT)
+add_executable(EIT
+    plot_dynamic.py)
 
 ecm_add_qml_module(EIT
     URI
