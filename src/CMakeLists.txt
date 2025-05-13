@@ -1,4 +1,5 @@
-add_executable(EIT)
+add_executable(EIT
+    paramcollector.h paramcollector.cpp)
 
 ecm_add_qml_module(EIT URI org.EIT.GUI)
 
@@ -19,12 +20,10 @@ target_link_libraries(EIT
     Qt6::Gui
     Qt6::QuickControls2
     Qt6::Widgets
-    #Qt6::OpenGLWidgets
     KF6::I18n
     KF6::CoreAddons
     KF6::IconThemes
-    #VTK::CommonCore
-    #EIT-components
+
 )
 
 install(TARGETS EIT ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
