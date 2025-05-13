@@ -1,14 +1,13 @@
-add_library(EIT-components)
+#add_library(EIT-components)
 
 #ecm_add_qml_module(EIT-components
-#    URI "org.kde.tutorial.components"
+#    URI "org.EIT.components"
 #    GENERATE_PLUGIN_SOURCE
 #)
 
 #ecm_target_qml_sources(EIT-components
 #    SOURCES
-#    AddDialog.qml
-#    KountdownDelegate.qml
+#    ImagingSettingsPage.qml
 #)
 
 #ecm_finalize_qml_module(EIT-components)

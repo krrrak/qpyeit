@@ -1,10 +1,6 @@
-add_executable(EIT
-    plot_dynamic.py)
+add_executable(EIT)
 
-ecm_add_qml_module(EIT
-    URI
-    org.kde.tutorial
-)
+ecm_add_qml_module(EIT URI org.EIT.GUI)
 
 target_sources(EIT
     PRIVATE
@@ -28,7 +24,8 @@ target_link_libraries(EIT
     KF6::CoreAddons
     KF6::IconThemes
     #VTK::CommonCore
+    #EIT-components
 )
 
 install(TARGETS EIT ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
-add_subdirectory(components)
+#add_subdirectory(components)
