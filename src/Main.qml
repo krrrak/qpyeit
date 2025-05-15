@@ -8,10 +8,13 @@ import Qt.labs.platform as Lab
 Kirigami.ApplicationWindow {
 
     //全局参数
-    property string baselineFile: ""
-    property string dataPath: ""
+    property string baselineFile: "none"
+    property string dataPath: "none"
 
     //END全局参数
+    //信号
+    signal startImaging
+    //END 信号
     id: root
     width: 250
     height: 750
@@ -19,40 +22,69 @@ Kirigami.ApplicationWindow {
     title: i18nc("@title:window", "1")
 
     //pageStack.initialPage:imagingSetting
-
-    //Header
-    header: Controls.ToolBar {
-        id: toolbar
-        RowLayout {
-            Controls.Button {
-                visible: pageview.currentIndex === 0
-                         && which_source.currentIndex === 0
-                icon.name: "builder-run-start-symbolic"
-                text: i18n("开始成像")
-                onClicked: {
-                    root.collectParams()
-                    //imagingSetting.enabled = false
-                }
-            }
-            Controls.Button {
-                icon.name: "filesave"
-                visible: pageview.currentIndex === 0
-                         && which_source.currentIndex === 1
-                text: i18n("导出为视频")
-                //onClicked: console.log("点击了新增")
-            }
-            // …可继续添加更多按钮或组件…
-        }
-    }
-
-    //END Header
     Controls.SwipeView {
         id: pageview
+        objectName: "pageview"
         anchors.fill: parent
 
         //成像设置页
         FormCard.FormCardPage {
             id: imagingSetting
+            //objectName: "imagingSetting"
+
+            //Header
+            header: Controls.ToolBar {
+                RowLayout {
+                    Controls.Button {
+                        signal start
+                        id: start
+                        visible: which_source.currentIndex === 0
+                        icon.name: "builder-run-start-symbolic"
+                        text: i18n("开始成像")
+                        onClicked: {
+                            root.startImaging()
+                            save.enabled = true
+                            stop.enabled = true
+                            start.enabled = false
+                        }
+                    }
+                    Controls.Button {
+                        id:save
+                        enabled:false
+                        visible: which_source.currentIndex === 0
+                        icon.name: "builder-run-start-symbolic"
+                        text: i18n("保存数据")
+                        onClicked: {
+
+                            save.enabled = false
+                            stop.enabled = true
+                            start.enabled = false
+                        }
+                    }
+                    Controls.Button {
+                        id:stop
+                        enabled: false
+                        visible: which_source.currentIndex === 0
+                        icon.name: "builder-run-start-symbolic"
+                        text: i18n("停止")
+                        onClicked: {
+                            save.enabled = false
+                            stop.enabled = false
+                            start.enabled = true
+                        }
+                    }
+                    Controls.Button {
+                        id:output
+                        visible: which_source.currentIndex === 1
+                        icon.name: "filesave"
+                        text: i18n("导出为视频")
+                        //onClicked:
+                    }
+                    // …可继续添加更多按钮或组件…
+                }
+            }
+
+            //END Header
 
             FormCard.FormHeader {
                 title: i18n("基本设置")
@@ -60,6 +92,7 @@ Kirigami.ApplicationWindow {
             FormCard.FormCard {
                 FormCard.FormComboBoxDelegate {
                     id: method
+                    objectName: "method"
                     text: i18n("方法")
                     displayMode: FormCard.FormComboBoxDelegate.ComboBox
                     currentIndex: 0
@@ -79,6 +112,7 @@ Kirigami.ApplicationWindow {
                 //算法选择框
                 FormCard.FormComboBoxDelegate {
                     id: algorithm_dynamic
+                    objectName: "algorithm_dynamic"
                     visible: method.currentIndex === 1
                     text: i18n("算法")
                     //description: i18n("选择")
@@ -89,6 +123,7 @@ Kirigami.ApplicationWindow {
                 }
                 FormCard.FormComboBoxDelegate {
                     id: algorithm_static
+                    objectName: "algorithm_static"
                     visible: method.currentIndex === 0
                     text: i18n("算法")
                     //description: i18n("选择")
@@ -101,6 +136,7 @@ Kirigami.ApplicationWindow {
                 //END算法选择框
                 FormCard.FormComboBoxDelegate {
                     id: n_el
+                    objectName: "n_el"
                     text: i18n("电极数")
                     displayMode: FormCard.FormComboBoxDelegate.ComboBox
                     currentIndex: 0
@@ -111,6 +147,7 @@ Kirigami.ApplicationWindow {
                 //数据源选择
                 FormCard.FormComboBoxDelegate {
                     id: which_source
+                    objectName: "which_source"
                     text: i18n("数据源")
                     displayMode: FormCard.FormComboBoxDelegate.ComboBox
                     //description: i18n("非本机数据需转发至TCP")
@@ -120,6 +157,7 @@ Kirigami.ApplicationWindow {
                 }
                 FormCard.FormTextFieldDelegate {
                     id: data_url
+                    objectName: "data_url"
                     visible: which_source.currentIndex === 0
                     label: i18n("链接")
                     text: "127.0.0.1:8100"
@@ -142,6 +180,7 @@ Kirigami.ApplicationWindow {
             FormCard.FormCard {
                 FormCard.FormTextFieldDelegate {
                     id: dist_exc
+                    objectName: "dist_exc"
                     label: i18n("激励间距")
                     validator: IntValidator {
                         bottom: 1
@@ -159,6 +198,7 @@ Kirigami.ApplicationWindow {
                 }
                 FormCard.FormTextFieldDelegate {
                     id: step_meas
+                    objectName: "step_meas"
                     label: i18n("测量步长")
                     validator: IntValidator {
                         bottom: 1
@@ -176,12 +216,14 @@ Kirigami.ApplicationWindow {
                 }
                 FormCard.FormTextFieldDelegate {
                     id: mesh_size
+                    objectName: "mesh_size"
                     label: i18n("单元尺寸")
                     text: "0.1"
                 }
 
                 FormCard.FormComboBoxDelegate {
-                    id: parser
+                    id: start_el
+                    objectName: "start_el"
                     text: i18n("电压测量编号起始位置")
                     displayMode: FormCard.FormComboBoxDelegate.ComboBox
                     //description: i18n("std:电压测量从第一个电极开始编号|fmmu:电压测量从电流源电极A开始编号")
@@ -194,21 +236,20 @@ Kirigami.ApplicationWindow {
                 title: i18n("算法设置")
             }
             FormCard.FormCard {
-                id: static_jac_setting
-                visible: algorithm_static.currentText === "jac"
-                         && algorithm_static.visible === true
                 FormCard.FormTextFieldDelegate {
+                    visible: algorithm_static.currentText === "jac"
+                             && algorithm_static.visible === true
+                    id:static_jac_setting
                     label: "test_jac_static"
                 }
             }
-            FormCard.FormCard {
-                id: dynamic_jac_setting
-                visible: algorithm_dynamic.currentText === "jac"
-                         && algorithm_dynamic.visible === true
                 FormCard.FormTextFieldDelegate {
+                    id: dynamic_jac_setting
+                    visible: algorithm_dynamic.currentText === "jac"
+                             && algorithm_dynamic.visible === true
                     label: "test_jac_dynamic"
                 }
-            }
+
 
             //####################################
             Lab.FileDialog {
@@ -243,10 +284,28 @@ Kirigami.ApplicationWindow {
         //END成像设置页
         FormCard.FormCardPage {
             id: dispatchSetting
+            //Header
+            header: Controls.ToolBar {
+                RowLayout {
+                    Controls.Button {
+                        id: nomean
+                        visible: which_source.currentIndex === 0
+                        icon.name: "builder-run-start-symbolic"
+                        text: i18n("无意义")
+                        onClicked: {
+                        }
+                    }
+            }}
+
+            //END Header
+            FormCard.FormHeader {
+                title: i18n("算法设置")
+            }
         }
     }
     //dock
     footer: Kirigami.NavigationTabBar {
+        //objectName: "navigation"
         actions: [
             Kirigami.Action {
                 icon.name: "globe"
