@@ -10,11 +10,9 @@ Kirigami.ApplicationWindow {
     //全局参数
     property string baselineFile: "none"
     property string dataPath: "none"
+    property string backend: "backend"      //成像后端可执行文件名，这里没有添加可调整选型
 
     //END全局参数
-    //信号
-    signal startImaging
-    //END 信号
     id: root
     width: 250
     height: 750
@@ -36,16 +34,18 @@ Kirigami.ApplicationWindow {
             header: Controls.ToolBar {
                 RowLayout {
                     Controls.Button {
-                        signal start
                         id: start
+                        objectName: "start"
+                        signal signalstart
                         visible: which_source.currentIndex === 0
                         icon.name: "builder-run-start-symbolic"
                         text: i18n("开始成像")
                         onClicked: {
-                            root.startImaging()
                             save.enabled = true
                             stop.enabled = true
                             start.enabled = false
+                            //buttonsfunc.slot_start()
+                            signalstart()
                         }
                     }
                     Controls.Button {
@@ -55,7 +55,6 @@ Kirigami.ApplicationWindow {
                         icon.name: "builder-run-start-symbolic"
                         text: i18n("保存数据")
                         onClicked: {
-
                             save.enabled = false
                             stop.enabled = true
                             start.enabled = false

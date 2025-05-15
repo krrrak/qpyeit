@@ -1,8 +1,6 @@
 add_executable(EIT
-    valid_params.h valid_params.cpp
-    valid_params.cpp
-
-)
+    argumentspage.h argumentspage.cpp
+    buttonslots.h buttonslots.cpp)
 
 ecm_add_qml_module(EIT URI org.EIT.GUI)
 
