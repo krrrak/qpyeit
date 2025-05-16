@@ -8,7 +8,8 @@
 #include <QQuickView>
 #include <QUrl>
 #include "argumentspage.h"
-#include "buttonslots.h"
+#include "startslot.h"
+#include "stopslot.h"
 
 int main(int argc, char *argv[]) {
   /*---------------初始化QML---------------*/
@@ -34,14 +35,19 @@ int main(int argc, char *argv[]) {
   /*---------------END初始化QML---------------*/
   /*---------------初始化按钮-----------------*/
   QObject *rootObject = engine.rootObjects().first();
-  buttonSlots buttonsfunc;
-  buttonsfunc.init(rootObject);
+  QObject *swipeView = rootObject->findChild<QObject *>("pageview",Qt::FindDirectChildrenOnly);
   //连接开始成像按钮
-  QObject *button_start = rootObject->findChild<QObject *>("start");
-  QObject::connect(button_start,SIGNAL(signalstart()),&buttonsfunc,SLOT(slot_start()));
+  startSlot startfunc;
+  startfunc.init(rootObject);
+  QObject *button_start = swipeView->findChild<QObject *>("start");
+  QObject::connect(button_start,SIGNAL(signalstart()),&startfunc,SLOT(slot_start()));
   //END连接开始成像按钮
-
-
+  //连接停止按钮
+  stopSlot stopfunc;
+  stopfunc.init(&startfunc);
+  QObject *button_stop = swipeView->findChild<QObject *>("stop");
+  QObject::connect(button_stop,SIGNAL(signalstop()),&stopfunc,SLOT(slot_stop()));
+  //END连接停止按钮
   /*--------------END初始化按钮----------------*/
 
   return app.exec();

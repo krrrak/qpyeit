@@ -44,9 +44,11 @@ Kirigami.ApplicationWindow {
                             save.enabled = true
                             stop.enabled = true
                             start.enabled = false
-                            //buttonsfunc.slot_start()
                             signalstart()
                         }
+                        //Connections:{
+
+                        //}
                     }
                     Controls.Button {
                         id:save
@@ -62,6 +64,8 @@ Kirigami.ApplicationWindow {
                     }
                     Controls.Button {
                         id:stop
+                        objectName:"stop"
+                        signal signalstop
                         enabled: false
                         visible: which_source.currentIndex === 0
                         icon.name: "builder-run-start-symbolic"
@@ -70,6 +74,7 @@ Kirigami.ApplicationWindow {
                             save.enabled = false
                             stop.enabled = false
                             start.enabled = true
+                            signalstop()
                         }
                     }
                     Controls.Button {
