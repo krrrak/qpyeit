@@ -19,7 +19,7 @@ void startSlot::slot_start(){
     //转化为Qstring
     QString qprogram = QString::fromStdString(program);
     QString tmp = QString::fromStdString(arguments);
-    QStringList qarguments = tmp.split(QStringLiteral(" "), Qt::SkipEmptyParts);
+    qarguments = tmp.split(QStringLiteral(" "), Qt::SkipEmptyParts);
     //END转化为Qstring
     qDebug() << qprogram << qarguments;
     backend.start(qprogram,qarguments);//不支持stdstring作为参数

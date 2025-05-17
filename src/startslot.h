@@ -12,6 +12,7 @@ class startSlot : public QObject
     Q_OBJECT
 public:
     QProcess backend;
+    QStringList qarguments;
     void init(QObject *);
 public Q_SLOTS:
     void slot_start();

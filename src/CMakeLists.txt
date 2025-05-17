@@ -2,6 +2,7 @@ add_executable(EIT
     argumentspage.h argumentspage.cpp
     startslot.h startslot.cpp
     stopslot.h stopslot.cpp
+    saveslot.h saveslot.cpp
 )
 
 ecm_add_qml_module(EIT URI org.EIT.GUI)

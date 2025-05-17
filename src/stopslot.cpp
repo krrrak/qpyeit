@@ -5,5 +5,4 @@ void stopSlot::init(startSlot * ouside){
 }
 void stopSlot::slot_stop(){
     startfunc->backend.terminate();
-
 }

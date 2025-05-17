@@ -15,7 +15,7 @@ public:
 public Q_SLOTS:
     void slot_stop();
 private:
-    startSlot * startfunc;
+    startSlot * startfunc = Q_NULLPTR;
 };
 
 #endif

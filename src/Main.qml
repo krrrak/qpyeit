@@ -10,7 +10,7 @@ Kirigami.ApplicationWindow {
     //全局参数
     property string baselineFile: "none"
     property string dataPath: "none"
-    property string backend: "backend"      //成像后端可执行文件名，这里没有添加可调整选型
+    property string backend: "backend" //成像后端可执行文件名，这里没有添加可调整选型
 
     //END全局参数
     id: root
@@ -51,8 +51,10 @@ Kirigami.ApplicationWindow {
                         //}
                     }
                     Controls.Button {
-                        id:save
-                        enabled:false
+                        id: save
+                        objectName: "save"
+                        signal signalsave
+                        enabled: false
                         visible: which_source.currentIndex === 0
                         icon.name: "builder-run-start-symbolic"
                         text: i18n("保存数据")
@@ -60,11 +62,12 @@ Kirigami.ApplicationWindow {
                             save.enabled = false
                             stop.enabled = true
                             start.enabled = false
+                            signalsave()
                         }
                     }
                     Controls.Button {
-                        id:stop
-                        objectName:"stop"
+                        id: stop
+                        objectName: "stop"
                         signal signalstop
                         enabled: false
                         visible: which_source.currentIndex === 0
@@ -78,7 +81,7 @@ Kirigami.ApplicationWindow {
                         }
                     }
                     Controls.Button {
-                        id:output
+                        id: output
                         visible: which_source.currentIndex === 1
                         icon.name: "filesave"
                         text: i18n("导出为视频")
@@ -89,7 +92,6 @@ Kirigami.ApplicationWindow {
             }
 
             //END Header
-
             FormCard.FormHeader {
                 title: i18n("基本设置")
             }
@@ -174,7 +176,7 @@ Kirigami.ApplicationWindow {
                     onClicked: {
                         folderDialog.open()
                     }
-                }
+                }//没做界面的载入设置，无所谓了
             }
 
             //END数据源选择
@@ -243,17 +245,16 @@ Kirigami.ApplicationWindow {
                 FormCard.FormTextFieldDelegate {
                     visible: algorithm_static.currentText === "jac"
                              && algorithm_static.visible === true
-                    id:static_jac_setting
+                    id: static_jac_setting
                     label: "test_jac_static"
                 }
             }
-                FormCard.FormTextFieldDelegate {
-                    id: dynamic_jac_setting
-                    visible: algorithm_dynamic.currentText === "jac"
-                             && algorithm_dynamic.visible === true
-                    label: "test_jac_dynamic"
-                }
-
+            FormCard.FormTextFieldDelegate {
+                id: dynamic_jac_setting
+                visible: algorithm_dynamic.currentText === "jac"
+                         && algorithm_dynamic.visible === true
+                label: "test_jac_dynamic"
+            }
 
             //####################################
             Lab.FileDialog {
@@ -297,9 +298,11 @@ Kirigami.ApplicationWindow {
                         icon.name: "builder-run-start-symbolic"
                         text: i18n("无意义")
                         onClicked: {
+
                         }
                     }
-            }}
+                }
+            }
 
             //END Header
             FormCard.FormHeader {

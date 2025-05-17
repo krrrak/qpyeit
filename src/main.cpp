@@ -5,11 +5,10 @@
 #include <QDebug>
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
-#include <QQuickView>
-#include <QUrl>
 #include "argumentspage.h"
 #include "startslot.h"
 #include "stopslot.h"
+#include "saveslot.h"
 
 int main(int argc, char *argv[]) {
   /*---------------初始化QML---------------*/
@@ -48,6 +47,12 @@ int main(int argc, char *argv[]) {
   QObject *button_stop = swipeView->findChild<QObject *>("stop");
   QObject::connect(button_stop,SIGNAL(signalstop()),&stopfunc,SLOT(slot_stop()));
   //END连接停止按钮
+  //连接保存按钮
+  saveSlot savefunc;
+  savefunc.init(&startfunc);
+  QObject *button_save = swipeView->findChild<QObject *>("save");
+  QObject::connect(button_save,SIGNAL(signalsave()),&savefunc,SLOT(slot_save()));
+  //END连接保存按钮
   /*--------------END初始化按钮----------------*/
 
   return app.exec();
