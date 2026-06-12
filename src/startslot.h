@@ -5,7 +5,7 @@
 #include <string>
 #include "argumentspage.h"
 #include <QtQuick>
-#include <Qprocess>
+#include <QProcess>
 
 class startSlot : public QObject
 {
