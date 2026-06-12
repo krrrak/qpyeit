@@ -1,15 +1,17 @@
 from PySide6.QtWidgets import (
-    QMainWindow, QToolBar, QStatusBar, QLabel,
+    QMainWindow, QToolBar, QStatusBar, QSplitter, QLabel,
 )
+from PySide6.QtCore import Qt
 from PySide6.QtGui import QAction
 from app.control_panel import ControlPanel
+from render.vtk_widget import VtkWidget
 
 
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("QPy-EIT")
-        self.resize(360, 700)
+        self.resize(1200, 750)
 
         self._create_ui()
         self._create_toolbar()
@@ -19,8 +21,15 @@ class MainWindow(QMainWindow):
         self._saving = False
 
     def _create_ui(self):
+        splitter = QSplitter(Qt.Horizontal)
         self.control_panel = ControlPanel()
-        self.setCentralWidget(self.control_panel)
+        self.vtk_widget = VtkWidget()
+        splitter.addWidget(self.control_panel)
+        splitter.addWidget(self.vtk_widget)
+        splitter.setStretchFactor(0, 0)
+        splitter.setStretchFactor(1, 1)
+        splitter.setSizes([300, 900])
+        self.setCentralWidget(splitter)
 
     def _create_toolbar(self):
         toolbar = QToolBar("控制")
@@ -51,6 +60,7 @@ class MainWindow(QMainWindow):
         self.status_label.setText(text)
 
     def _on_start(self):
+        self.vtk_widget.activate()
         params = self.control_panel.get_params()
         self._running = True
         self.start_action.setEnabled(False)
@@ -62,6 +72,7 @@ class MainWindow(QMainWindow):
     def _on_stop(self):
         if self._saving:
             self._stop_save()
+        self.vtk_widget.deactivate()
         self._running = False
         self.start_action.setEnabled(True)
         self.stop_action.setEnabled(False)
